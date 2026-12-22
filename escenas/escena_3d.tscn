@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/girar.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="verde"]
+albedo_color = Color(0.18, 0.62, 0.36, 1)
+
+[sub_resource type="StandardMaterial3D" id="oro"]
+albedo_color = Color(0.96, 0.72, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="suelo"]
+albedo_color = Color(0.72, 0.82, 0.9, 1)
+
+[sub_resource type="PlaneMesh" id="plano"]
+material = SubResource("suelo")
+size = Vector2(12, 8)
+
+[sub_resource type="CapsuleMesh" id="capsula"]
+material = SubResource("verde")
+
+[sub_resource type="TorusMesh" id="moneda"]
+material = SubResource("oro")
+inner_radius = 0.25
+outer_radius = 0.5
+
+[node name="Juego3D" type="Node3D"]
+
+[node name="Suelo" type="MeshInstance3D" parent="."]
+mesh = SubResource("plano")
+
+[node name="Jugador" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1, 0)
+mesh = SubResource("capsula")
+
+[node name="Monedas" type="Node3D" parent="."]
+
+[node name="Moneda1" type="MeshInstance3D" parent="Monedas"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.7, -1.5)
+mesh = SubResource("moneda")
+script = ExtResource("1")
+
+[node name="Moneda2" type="MeshInstance3D" parent="Monedas"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.5, 0.7, 1)
+mesh = SubResource("moneda")
+script = ExtResource("1")
+
+[node name="Moneda3" type="MeshInstance3D" parent="Monedas"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3.5, 0.7, -1)
+mesh = SubResource("moneda")
+script = ExtResource("1")
+
+[node name="Camara" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.819152044, 0.573576436, 0, -0.573576436, 0.819152044, 0, 4.3, 6)
+
+[node name="Luz" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025404, -0.353553391, 0.353553391, 0, 0.707106781, 0.707106781, -0.5, -0.612372436, 0.612372436, 0, 6, 0)
+shadow_enabled = true

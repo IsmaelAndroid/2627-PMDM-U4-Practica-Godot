@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/moneda.gd" id="1"]
+[ext_resource type="Texture2D" path="res://recursos/moneda.svg" id="2"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 17.0
+
+[node name="Moneda" type="Area2D"]
+script = ExtResource("1")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="Dibujo" type="Sprite2D" parent="."]
+texture = ExtResource("2")
